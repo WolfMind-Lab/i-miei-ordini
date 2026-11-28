@@ -41,3 +41,11 @@ I dati sono conservati sul dispositivo/browser. Il backup JSON include gli artic
 - Le schede nella schermata principale mostrano, per ciascun articolo, il prezzo unitario di riferimento barrato, il prezzo una tantum e il prezzo Iscriviti e risparmia, se registrati.
 - Il totale effettivamente pagato resta in evidenza; il subtotale e gli sconti registrati sono mostrati separatamente.
 - In Modifica ordine, inserire i due prezzi di acquisto nelle sezioni dei dettagli articolo. I dati già salvati restano compatibili; i nuovi campi sono facoltativi.
+
+
+## V9 — Test prezzi, sconti e documento
+10. In un ordine prova, registra il prezzo di riferimento e i due prezzi di acquisto; scegli una sola modalità e verifica che la scheda mostri solo quella.
+11. Inserisci un checkout di prova: articoli 453,45 €, importazione 6,10 €, Iscriviti e risparmia 10,80 €, sconto multi-articolo 4,74 €, coupon 2,01 €, totale effettivamente pagato 442,00 €. Il riepilogo teorico deve risultare 442,00 €.
+12. Prova la consegna non urgente: seleziona la modalità, inserisci una base idonea di 100 € e premi “Calcola e registra”; la stima al 3% deve essere 3,00 €. Non applicare lo sconto se non compare nella ricevuta reale.
+13. Dalla scheda scarica il riepilogo simulato e aprilo; verifica articoli, sconti, totale e indicazione “non fiscale”.
+14. Esporta e reimporta un backup per verificare che i nuovi campi e i dati precedenti siano conservati.

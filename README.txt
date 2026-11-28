@@ -36,3 +36,11 @@ Nota: nessun software può essere dichiarato privo di qualsiasi bug in assoluto.
 - Le schede nella schermata principale mostrano, per ciascun articolo, il prezzo unitario di riferimento barrato, il prezzo una tantum e il prezzo Iscriviti e risparmia, se registrati.
 - Il totale effettivamente pagato resta in evidenza; il subtotale e gli sconti registrati sono mostrati separatamente.
 - In Modifica ordine, inserire i due prezzi di acquisto nelle sezioni dei dettagli articolo. I dati già salvati restano compatibili; i nuovi campi sono facoltativi.
+
+
+AGGIORNAMENTO V9 — MODALITÀ PREZZO E CHECKOUT AMAZON
+- Nell'articolo seleziona la modalità effettivamente acquistata (una tantum oppure Iscriviti e risparmia); in vista viene mostrato solo quel prezzo, insieme al riferimento barrato.
+- Inserisci subtotale, spese di importazione e le singole riduzioni del checkout. Il totale effettivamente pagato rimane un campo indipendente: non viene sostituito automaticamente dal calcolo teorico.
+- Per lo sconto consegna non urgente, seleziona la modalità, inserisci la base dei prodotti idonei e usa “Calcola e registra”. Verifica sempre che il valore sia presente nel checkout.
+- Dalla scheda ordine scarica “Riepilogo / ricevuta”; il documento è simulato, non fiscale, e può essere stampato/salvato come PDF.
+- I dati precedenti restano sulla stessa chiave locale `imieiordini-v4`. Backup JSON consigliato prima dell'aggiornamento.

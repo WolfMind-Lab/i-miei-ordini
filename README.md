@@ -31,3 +31,19 @@ Sostituisci i file nel repository con la nuova versione. Se la PWA mostra la ver
 - Le schede nella schermata principale mostrano, per ciascun articolo, il prezzo unitario di riferimento barrato, il prezzo una tantum e il prezzo Iscriviti e risparmia, se registrati.
 - Il totale effettivamente pagato resta in evidenza; il subtotale e gli sconti registrati sono mostrati separatamente.
 - In Modifica ordine, inserire i due prezzi di acquisto nelle sezioni dei dettagli articolo. I dati già salvati restano compatibili; i nuovi campi sono facoltativi.
+
+
+## V9 — Prezzi scelti, checkout Amazon e riepilogo scaricabile
+- Ogni articolo registra la modalità effettivamente scelta: **Acquisto una tantum** oppure **Iscriviti e risparmia**. Nella scheda ordine viene mostrato soltanto il prezzo della modalità selezionata; il prezzo di riferimento resta barrato.
+- Il riepilogo ordine distingue subtotale articoli, spedizione, spese di importazione e sconti separati: abbonamento, multi-articolo, coupon, consegna non urgente e altri sconti.
+- La consegna non urgente (3%) è memorizzata come modalità. Il calcolo dello sconto usa la base dei prodotti idonei e la percentuale inserita; va registrato solo se effettivamente applicato da Amazon.
+- Ogni scheda dispone di **Riepilogo / ricevuta**: scarica un documento HTML simulato, stampabile o salvabile in PDF. È chiaramente indicato come non fiscale.
+- Compatibilità: resta la chiave `imieiordini-v4`; i dati precedenti e gli ordini già salvati vengono mantenuti. I nuovi campi sono aggiuntivi.
+- Cache PWA aggiornata alla V9.
+
+## Aggiornamento sicuro
+1. Esporta prima un backup JSON dall'app.
+2. Sostituisci `index.html` e `sw.js` nel repository GitHub Pages.
+3. Non rimuovere `manifest.webmanifest` e `icons/`.
+4. Dopo il deploy, chiudi e riapri l'app dalla schermata Home o Safari. Se la vecchia shell resta in cache, ricarica il sito.
+5. Verifica un ordine di prova, il riepilogo scaricabile e il backup. Poi elimina l'ordine di prova.
