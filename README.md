@@ -47,3 +47,11 @@ Sostituisci i file nel repository con la nuova versione. Se la PWA mostra la ver
 3. Non rimuovere `manifest.webmanifest` e `icons/`.
 4. Dopo il deploy, chiudi e riapri l'app dalla schermata Home o Safari. Se la vecchia shell resta in cache, ricarica il sito.
 5. Verifica un ordine di prova, il riepilogo scaricabile e il backup. Poi elimina l'ordine di prova.
+
+
+## V10 — Verifica importi e riepilogo più completo
+- Nel modulo, il totale teorico viene confrontato con il totale digitato dalla ricevuta. Se non coincide, l'app segnala la differenza senza impedire il salvataggio: il totale effettivamente pagato resta quello riportato dalla ricevuta.
+- La voce relativa alla consegna non urgente è descritta come sconto effettivamente applicato; il 3% è solo calcolabile sui prodotti idonei e va inserito tra gli sconti solo se risulta nel checkout/riepilogo.
+- Il riepilogo simulato include anche i dettagli dei pacchi e della consegna, oltre a offerta e coupon.
+- Esportazione CSV ampliata con voci economiche, modalità scelta per articolo e informazioni sui pacchi.
+- Cache PWA aggiornata alla V10.

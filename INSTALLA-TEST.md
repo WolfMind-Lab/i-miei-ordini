@@ -49,3 +49,11 @@ I dati sono conservati sul dispositivo/browser. Il backup JSON include gli artic
 12. Prova la consegna non urgente: seleziona la modalità, inserisci una base idonea di 100 € e premi “Calcola e registra”; la stima al 3% deve essere 3,00 €. Non applicare lo sconto se non compare nella ricevuta reale.
 13. Dalla scheda scarica il riepilogo simulato e aprilo; verifica articoli, sconti, totale e indicazione “non fiscale”.
 14. Esporta e reimporta un backup per verificare che i nuovi campi e i dati precedenti siano conservati.
+
+
+## V10 — Controlli aggiuntivi
+15. Inserisci un totale pagato che differisce di pochi centesimi dal totale calcolato: l'app mostra lo scostamento, ma consente di salvare il valore esatto della ricevuta.
+16. Verifica che la modalità selezionata sia l'unica mostrata nella scheda ordine; il prezzo di riferimento rimane barrato.
+17. Scarica il riepilogo simulato e controlla che riporti anche stato, tracking e date di ciascun pacco.
+18. Esporta il CSV dettagliato e verifica le colonne relative a prezzi, sconti, articoli e spedizioni.
+19. Aggiorna la PWA e controlla che il service worker V10 sia installato. Prima di aggiornare, esporta il backup JSON.
