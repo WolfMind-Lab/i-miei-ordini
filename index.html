@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icons/icon-192.png">
-<title>I miei ordini · V5</title>
+<title>I miei ordini · V6 stabile</title>
 <style>
 :root{color-scheme:light;--bg:#f3f6f4;--card:#fff;--ink:#173432;--muted:#70817c;--accent:#164d47;--line:#dfe8e3;--ok:#e0f2e7;--warn:#fff0d8;--bad:#fbe5e5}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:env(safe-area-inset-bottom)}
@@ -55,6 +55,40 @@ dialog{border:0;border-radius:20px;padding:0;width:min(94%,700px);max-height:91v
  .item-row .field.full,.ship-row .field.full{grid-column:auto}
 }
 @media(prefers-reduced-motion:reduce){#edit *{scroll-behavior:auto!important}}
+
+
+/* V6 — layout stabile su iPhone: un solo contenitore scrollabile nel modulo */
+html,body{overscroll-behavior-y:none}
+body.modal-open{overflow:hidden;position:fixed;width:100%}
+#edit{box-sizing:border-box;overscroll-behavior:contain}
+#edit .modal{width:100%;min-width:0;overflow:hidden}
+#edit .modal-head{flex-shrink:0}
+#edit .form-scroll{
+  flex:1 1 0%;height:0;min-height:0;max-height:none;
+  overflow-y:auto;overflow-x:hidden;
+  -webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;
+  overflow-anchor:none;touch-action:pan-y;
+}
+#edit .form-scroll>*{overflow-anchor:none}
+#edit .form-actions{flex-shrink:0;margin-top:0}
+#edit .grid,#edit .field,#edit .form-section,#edit .subsection,
+#edit .item-row,#edit .ship-row{min-width:0;max-width:100%}
+#edit input,#edit select,#edit textarea{
+  display:block;width:100%;min-width:0;max-width:100%;
+}
+#edit input[type="date"]{
+  appearance:none;-webkit-appearance:none;
+  min-width:0;width:100%;max-width:100%;box-sizing:border-box;
+  font:inherit;padding:11px;border-radius:10px;
+}
+#edit details,#edit summary{overflow-wrap:anywhere}
+#edit summary{scroll-margin:0}
+@media(max-width:600px){
+  #edit{inset:0;position:fixed;margin:0;border:0;border-radius:0}
+  #edit .form-scroll{padding-bottom:22px}
+  #edit .modal-head{position:relative;top:auto}
+  #edit .form-actions{position:relative;bottom:auto}
+}
 
 </style>
 </head>
@@ -153,11 +187,19 @@ function removeOrder(id){if(confirm('Eliminare questo ordine?')){orders=orders.f
 $('form').addEventListener('submit',e=>{e.preventDefault();let id=$('id').value,old=orders.find(o=>o.id===id),items=readItems(),shipments=readShips();if(!items.length||items.some(i=>!i.name)){alert('Inserisci almeno un articolo con nome.');return}let o={id:id||crypto.randomUUID(),created:old?.created||Date.now(),shop:$('shop').value.trim(),orderNo:$('orderNo').value.trim(),ordered:$('ordered').value,payment:$('payment').value.trim(),subtotal:num('subtotal'),shipping:num('shipping'),offerDiscount:num('offerDiscount'),promoDiscount:num('promoDiscount'),otherDiscount:num('otherDiscount'),total:num('amount'),amount:num('amount'),items,shipments,referencePrice:num('referencePrice'),offerName:$('offerName').value.trim(),coupon:$('coupon').value.trim(),receipt:$('receipt').value.trim(),notes:$('notes').value.trim()};if(id)orders=orders.map(x=>x.id===id?o:x);else orders.unshift(o);$('edit').close();save()});
 $('add').onclick=newOrder;$('addItem').onclick=()=>{itemRow();$('itemsSection').open=true};$('addShipment').onclick=()=>{shipRow();$('shipmentSection').open=true};
 ['amount','shop','ordered'].forEach(id=>$(id).addEventListener('input',syncOverview));
-$('formScroll').addEventListener('focusin',e=>{if(e.target.matches('input,select,textarea'))e.target.scrollIntoView({block:'nearest',behavior:'auto'})});$('closeEdit').onclick=$('cancel').onclick=()=>$('edit').close();
+$('formScroll').addEventListener('focusin',e=>{
+ const target=e.target, pane=$('formScroll');
+ if(!target.matches('input,select,textarea'))return;
+ requestAnimationFrame(()=>{
+   const r=target.getBoundingClientRect(),p=pane.getBoundingClientRect(),pad=14;
+   if(r.bottom>p.bottom-pad)pane.scrollTop+=r.bottom-(p.bottom-pad);
+   else if(r.top<p.top+pad)pane.scrollTop-=((p.top+pad)-r.top);
+ });
+});$('closeEdit').onclick=$('cancel').onclick=()=>$('edit').close();
 ['search','filterStatus','filterShop','sort'].forEach(id=>$(id).addEventListener('input',render));
 $('backupOpen').onclick=$('backupQuick').onclick=()=>$('backup').showModal();$('closeBackup').onclick=()=>$('backup').close();
 function download(data,name,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-$('export').onclick=()=>download(JSON.stringify({app:'I miei ordini',version:5,exportedAt:new Date().toISOString(),orders},null,2),'backup-i-miei-ordini-'+today()+'.json','application/json');
+$('export').onclick=()=>download(JSON.stringify({app:'I miei ordini',version:6,exportedAt:new Date().toISOString(),orders},null,2),'backup-i-miei-ordini-'+today()+'.json','application/json');
 $('csv').onclick=()=>{let cols=['shop','orderNo','ordered','total','payment','offerName','offerDiscount','promoDiscount','notes'];let csv=[cols.join(';'),...orders.map(o=>cols.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(';'))].join('\r\n');download('\ufeff'+csv,'ordini.csv','text/csv;charset=utf-8')};
 $('import').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),arr=Array.isArray(d)?d:d.orders;if(!Array.isArray(arr))throw Error();let add=confirm('OK = aggiungi (senza duplicati). Annulla = sostituisci gli ordini attuali.');if(add){let ids=new Set(orders.map(o=>o.id));orders=orders.concat(arr.map(normalize).filter(o=>!ids.has(o.id)))}else orders=arr.map(normalize);save();$('backup').close()}catch{alert('Backup JSON non valido.')}e.target.value=''};
 load();render();syncCounts();if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});

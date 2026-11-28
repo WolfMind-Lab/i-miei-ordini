@@ -1,21 +1,23 @@
-I MIEI ORDINI — VERSIONE 5
+I MIEI ORDINI — VERSIONE 6 STABILE
 
-Cosa cambia nel modulo ordine
-- Modale mobile a schermo intero, con una sola area di scorrimento.
-- Intestazione e pulsanti Salva/Annulla restano fermi.
-- Riepilogo rapido del totale, negozio e data.
-- Prezzi e sconti raccolti in una sezione facoltativa.
-- Articoli, spedizioni e offerte/documenti in sezioni apribili.
-- Nei singoli articoli e pacchi, i dettagli avanzati sono richiudibili.
-- Campi e funzioni della V4 mantenuti: articoli multipli, pacchi multipli, stati, tracking, date, sconti, coupon, ricevute, ricerca, filtri, esportazione/importazione JSON e CSV.
+Questa versione mantiene la struttura e le funzioni della V5 e applica correzioni mirate all'interfaccia del modulo ordine su iPhone.
 
-AGGIORNAMENTO SENZA PERDERE I DATI
-La versione mantiene la chiave locale `imieiordini-v4` e il formato dei dati della V4. Se aggiorni il file nella stessa origine/sito (ad esempio lo stesso GitHub Pages), gli ordini già salvati nel browser restano disponibili. Prima di sostituire il file, esporta comunque un backup JSON.
+MIGLIORAMENTI V6
+- L'intestazione del modulo e i pulsanti Salva/Annulla restano separati dall'area che scorre.
+- Il modulo utilizza un unico contenitore di scorrimento interno.
+- Il focus sui campi non richiama più scrollIntoView sull'intera pagina: lo spostamento viene regolato solo dentro il pannello del modulo, evitando salti del blocco durante la compilazione.
+- Campi data e controlli hanno larghezza contenuta nel proprio riquadro, per evitare fuoriuscite orizzontali.
+- Scroll anchoring e overscroll sono limitati per ridurre i movimenti improvvisi.
+- Funzioni precedenti mantenute: articoli multipli, pacchi multipli, stati, tracking, date, prezzi e sconti, coupon, documenti, ricerca, filtri, backup JSON e CSV.
 
-INSTALLAZIONE / TEST
-1. Scarica `index.html` dal pacchetto.
-2. Nel progetto pubblicato, sostituisci il vecchio file HTML principale con questo, rinominandolo `index.html`.
-3. Non eliminare gli eventuali file PWA già presenti (manifest, icone e service worker).
-4. Apri il sito su Safari iPhone e prova Nuovo ordine, Modifica, aggiunta articolo/pacco, Salva e Backup.
+DATI ESISTENTI
+La chiave locale resta `imieiordini-v4` e il formato dati rimane compatibile. Aggiorna il file nella stessa origine/sito per mantenere gli ordini salvati nel browser. Prima di aggiornare, è comunque consigliato esportare un backup JSON.
 
-Nota: la prova automatica su un dispositivo iPhone fisico non è stata eseguita in questa sessione. Il JavaScript è stato controllato con il parser Node.
+INSTALLAZIONE
+1. Estrai il pacchetto.
+2. Carica `index.html` nel progetto GitHub Pages sostituendo il file principale precedente.
+3. Conserva eventuali manifest, icone e service worker già presenti nel progetto.
+4. Apri il sito con Safari su iPhone e verifica apertura, compilazione, scroll, Salva, Modifica e Backup.
+
+TEST
+Il JavaScript è stato verificato con il parser Node. Non è stato possibile eseguire un test interattivo su un iPhone fisico in questa sessione.
