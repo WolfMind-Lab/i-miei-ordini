@@ -55,3 +55,11 @@ Sostituisci i file nel repository con la nuova versione. Se la PWA mostra la ver
 - Il riepilogo simulato include anche i dettagli dei pacchi e della consegna, oltre a offerta e coupon.
 - Esportazione CSV ampliata con voci economiche, modalità scelta per articolo e informazioni sui pacchi.
 - Cache PWA aggiornata alla V10.
+
+
+## V11 — Migliorie di leggibilità
+- Etichetta PAGATO separata e allineata sopra l'importo, evitando che appaia attaccata al totale.
+- Intestazione ordine più robusta su schermi stretti: il numero ordine può andare a capo senza sovrapporsi al prezzo.
+- Riepilogo economico disposto su righe separate: articoli, spedizione, importazione, singoli sconti, totale prima degli sconti, risparmi registrati e totale effettivamente pagato.
+- Evidenza visiva dedicata al totale pagato.
+- Cache PWA aggiornata alla V11.

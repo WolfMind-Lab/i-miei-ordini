@@ -57,3 +57,10 @@ I dati sono conservati sul dispositivo/browser. Il backup JSON include gli artic
 17. Scarica il riepilogo simulato e controlla che riporti anche stato, tracking e date di ciascun pacco.
 18. Esporta il CSV dettagliato e verifica le colonne relative a prezzi, sconti, articoli e spedizioni.
 19. Aggiorna la PWA e controlla che il service worker V10 sia installato. Prima di aggiornare, esporta il backup JSON.
+
+
+## V11 — Test grafico mobile
+20. Apri una scheda ordine con numero lungo e importo pagato: PAGATO deve comparire sopra il prezzo, senza sovrapposizioni.
+21. Verifica su iPhone in larghezza ridotta: il numero ordine può andare a capo e il prezzo resta leggibile.
+22. Controlla che ogni voce economica sia su una riga distinta e che il totale pagato sia evidenziato.
+23. Dopo il deploy, aggiorna la PWA e verifica che la cache sia V11. Fai prima un backup dei dati.
