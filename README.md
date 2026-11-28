@@ -1,17 +1,20 @@
-# I miei ordini
+# I miei ordini — PWA
 
-Web app personale per registrare e monitorare gli acquisti.
+App web installabile per tracciare acquisti, importi, quantità, date, corrieri, tracking e stato di consegna.
 
-## Pubblicazione con GitHub Pages
-1. Crea un repository GitHub chiamato `i-miei-ordini`.
-2. Carica `index.html` nella cartella principale del repository.
-3. Apri **Settings → Pages**.
-4. In **Build and deployment**, scegli **Deploy from a branch**.
-5. Seleziona il branch `main` e la cartella `/ (root)`, poi salva.
-6. Attendi la pubblicazione e apri l'URL Pages mostrato da GitHub.
-7. Da Safari su iPhone: apri il sito, premi **Condividi → Aggiungi alla schermata Home**.
+## Pubblicazione GitHub Pages
+1. Carica tutti i file e la cartella `icons` nella root del repository (branch `main`).
+2. GitHub → repository Settings → Pages.
+3. Source: **Deploy from a branch**; branch `main`; folder `/(root)`; Save.
+4. Attendi il link Pages e aprilo in Safari su iPhone.
+5. Safari → Condividi → **Aggiungi alla schermata Home**.
 
-## Backup
-L'app salva i dati nel browser del dispositivo. Usa **Backup / Ripristino → Esporta backup** per scaricare periodicamente un file JSON e custodirlo in File/iCloud Drive.
+## Backup e dati
+- Registro salvato localmente nel browser tramite localStorage.
+- Esporta backup JSON e CSV; importa un backup JSON (aggiungi o sostituisci).
+- Il service worker cache-a la shell dell'app per utilizzo offline dopo la prima visita.
 
-Nota: questa prima versione non sincronizza automaticamente gli ordini tra dispositivi e non ha un account/cloud database.
+**Limite trasparente:** non è attiva la sincronizzazione cloud tra dispositivi. GitHub Pages è hosting statico e non è un database privato. Non inserire dati personali sensibili nel repository. Conserva periodicamente il backup esportato in iCloud Drive/File.
+
+## Aggiornamento
+Sostituisci i file nel repository con la nuova versione. Se la PWA mostra la versione precedente, chiudila e riaprila dopo qualche istante per aggiornare la cache.

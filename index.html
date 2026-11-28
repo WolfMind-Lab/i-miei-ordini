@@ -1,81 +1,68 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="it">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#123b3a">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#164d47"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./icons/icon-192.png">
 <title>I miei ordini</title>
 <style>
-:root{--bg:#f4f6f4;--card:#fff;--ink:#173432;--muted:#71817e;--accent:#164d47;--line:#e1e8e4;--gold:#c68b45;--red:#b94d4d}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-header{background:var(--accent);color:white;padding:22px 18px 25px;border-radius:0 0 26px 26px}header .top{display:flex;justify-content:space-between;align-items:center;gap:10px}h1{font-size:25px;margin:0;font-weight:750;letter-spacing:-.5px}header p{margin:7px 0 0;color:#d7e7e1;font-size:13px}
-main{max-width:760px;margin:auto;padding:16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:-8px}.stat{background:var(--card);padding:15px 10px;border-radius:16px;box-shadow:0 3px 12px #153d3910}.stat b{display:block;font-size:23px}.stat span{font-size:11px;color:var(--muted);display:block;margin-top:3px}
-.actions{display:flex;gap:8px;margin:17px 0}.btn{border:0;border-radius:12px;padding:12px 14px;background:var(--accent);color:white;font-weight:650;cursor:pointer;font-size:14px}.btn.secondary{background:#e5eeea;color:var(--accent)}.btn.small{padding:8px 10px;font-size:12px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:15px;margin:13px 0}.panel h2{font-size:17px;margin:0 0 12px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}.filters input,.filters select,input,select,textarea{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;font-size:14px}input:focus,select:focus,textarea:focus{outline:2px solid #b9d5ca;border-color:var(--accent)}
-.order{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px;margin:10px 0}.orderhead{display:flex;justify-content:space-between;gap:10px}.order h3{font-size:16px;margin:0 0 5px;line-height:1.3}.sub{font-size:12px;color:var(--muted)}.price{font-size:17px;font-weight:750;white-space:nowrap}.badge{display:inline-block;padding:5px 9px;border-radius:30px;font-size:11px;font-weight:700;background:#edf2ef;color:#53655f;margin:10px 0 5px}.badge.delivered{background:#e0f2e7;color:#22623f}.badge.transit{background:#fff0d8;color:#8d5b17}.badge.problem{background:#fbe5e5;color:#9e3333}.details{font-size:12px;color:#687b75;line-height:1.7}.orderbuttons{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}.empty{text-align:center;color:var(--muted);padding:28px 10px}.hidden{display:none!important}
-dialog{border:0;border-radius:20px;width:min(94%,600px);max-height:90vh;padding:0;box-shadow:0 15px 60px #0003}dialog::backdrop{background:#102d2b80}.modal{padding:18px;overflow:auto}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modalhead h2{margin:0;font-size:20px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;font-weight:700;color:#62736e}.field.full{grid-column:1/-1}.formfoot{display:flex;gap:8px;margin-top:15px}.formfoot button{flex:1}
-footer{text-align:center;font-size:11px;color:var(--muted);padding:18px 5px 28px}
-@media(max-width:430px){.formgrid{grid-template-columns:1fr 1fr}.field.full{grid-column:1/-1}.actions .btn{flex:1}.orderhead{align-items:flex-start}}
+:root{color-scheme:light;--bg:#f3f6f4;--card:#fff;--ink:#173432;--muted:#70817c;--accent:#164d47;--line:#dfe8e3;--ok:#e0f2e7;--warn:#fff0d8;--bad:#fbe5e5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding-bottom:env(safe-area-inset-bottom)}header{background:var(--accent);color:white;padding:calc(18px + env(safe-area-inset-top)) 17px 23px;border-radius:0 0 25px 25px}header .bar{display:flex;align-items:center;justify-content:space-between;gap:8px}h1{font-size:25px;margin:0}header p{margin:8px 0 0;color:#d5e7e0;font-size:13px}main{max-width:780px;margin:auto;padding:15px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:-5px}.stat{background:var(--card);padding:13px 9px;border-radius:15px;box-shadow:0 3px 12px #153d390c}.stat b{display:block;font-size:clamp(17px,5vw,23px)}.stat span{display:block;color:var(--muted);font-size:10px;margin-top:4px}.actions{display:flex;gap:8px;margin:15px 0}.btn{border:0;border-radius:12px;padding:12px;background:var(--accent);color:white;font-weight:650;font-size:14px;cursor:pointer}.btn.secondary{background:#e5eeea;color:var(--accent)}.btn.small{padding:8px 10px;font-size:12px}.panel,.order{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:14px;margin:11px 0}.panel h2{font-size:16px;margin:0 0 10px}.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px}input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--ink);font:inherit;font-size:14px}input:focus,select:focus,textarea:focus{outline:2px solid #b9d5ca}.order-head{display:flex;justify-content:space-between;gap:10px}.order h3{font-size:16px;margin:0 0 4px}.sub,.details{font-size:12px;color:var(--muted);line-height:1.65}.price{font-weight:750;white-space:nowrap}.badge{display:inline-block;padding:5px 9px;border-radius:20px;font-size:11px;font-weight:700;background:#edf2ef;margin:9px 0 5px}.badge.done{background:var(--ok);color:#22623f}.badge.transit{background:var(--warn);color:#8d5b17}.badge.bad{background:var(--bad);color:#9e3333}.order-buttons{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.empty{text-align:center;padding:28px;color:var(--muted)}dialog{border:0;border-radius:20px;padding:0;width:min(94%,620px);max-height:90vh;box-shadow:0 15px 60px #0003}dialog::backdrop{background:#102d2b80}.modal{padding:17px;overflow:auto}.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:13px}.modal-head h2{margin:0;font-size:20px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{display:flex;flex-direction:column;gap:5px}.field label{font-size:12px;font-weight:700;color:var(--muted)}.full{grid-column:1/-1}.form-actions{display:flex;gap:8px;margin-top:14px}.form-actions button{flex:1}.notice{font-size:12px;color:var(--muted);line-height:1.5}.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:11px;padding:20px 5px}.install-tip{font-size:12px;line-height:1.5;background:#e8f1ed;padding:10px;border-radius:12px;margin-top:10px}
+@media(max-width:400px){.actions .btn{flex:1;padding:11px 8px}.grid{gap:7px}}
 </style>
 </head>
 <body>
-<header><div class="top"><h1>📦 I miei ordini</h1><button class="btn secondary small" id="backupTop">Backup</button></div><p>Tutti i tuoi acquisti, in un unico posto.</p></header>
+<header><div class="bar"><h1>📦 I miei ordini</h1><button class="btn secondary small" id="backupQuick">Backup</button></div><p>Acquisti, spedizioni e consegne in un solo posto.</p></header>
 <main>
-<div class="stats"><div class="stat"><b id="countAll">0</b><span>ORDINI TOTALI</span></div><div class="stat"><b id="countOpen">0</b><span>DA RICEVERE</span></div><div class="stat"><b id="totalOpen">€ 0,00</b><span>VALORE IN ARRIVO</span></div></div>
-<div class="actions"><button class="btn" id="addBtn">＋ Nuovo ordine</button><button class="btn secondary" id="backupBtn">Backup / Ripristino</button></div>
-<section class="panel"><h2>🔎 Cerca e filtra</h2><div class="filters"><input id="search" placeholder="Cerca negozio o prodotto…"><select id="statusFilter"><option value="">Tutti gli stati</option><option>Ordinato</option><option>Spedito</option><option>In consegna</option><option>Consegnato</option><option>Reso / Annullato</option></select><select id="sort"><option value="new">Più recenti</option><option value="old">Più vecchi</option><option value="price">Prezzo più alto</option><option value="delivery">Consegna prevista</option></select><select id="yearFilter"><option value="">Tutti gli anni</option></select></div></section>
-<div id="orders"></div>
-<footer>Salvataggio automatico su questo dispositivo · Esporta periodicamente un backup JSON</footer>
+<section class="stats"><div class="stat"><b id="totalCount">0</b><span>ORDINI</span></div><div class="stat"><b id="openCount">0</b><span>DA RICEVERE</span></div><div class="stat"><b id="openValue">€ 0,00</b><span>VALORE IN ARRIVO</span></div></section>
+<div class="actions"><button class="btn" id="add">＋ Nuovo ordine</button><button class="btn secondary" id="backupOpen">Backup / dati</button></div>
+<section class="panel"><h2>Ricerca e filtri</h2><div class="filters"><input id="search" placeholder="Cerca prodotto o negozio"><select id="filterStatus"><option value="">Tutti gli stati</option><option>Ordinato</option><option>Spedito</option><option>In consegna</option><option>Consegnato</option><option>Reso</option><option>Annullato</option></select><select id="filterShop"><option value="">Tutti i negozi</option></select><select id="sort"><option value="recent">Più recenti</option><option value="old">Più vecchi</option><option value="exp">Consegna prevista</option><option value="cost">Prezzo maggiore</option></select></div></section>
+<div id="list"></div>
+<footer id="saveState">Dati salvati su questo dispositivo.</footer>
 </main>
-<dialog id="editDialog"><form class="modal" id="orderForm"><div class="modalhead"><h2 id="modalTitle">Nuovo ordine</h2><button type="button" class="btn secondary small" id="closeModal">Chiudi</button></div>
-<input type="hidden" id="orderId">
-<div class="formgrid">
+<dialog id="edit"><form id="form" class="modal"><div class="modal-head"><h2 id="formTitle">Nuovo ordine</h2><button type="button" class="btn secondary small" id="closeEdit">Chiudi</button></div><input type="hidden" id="id">
+<div class="grid">
 <div class="field"><label>Negozio / sito *</label><input id="shop" required placeholder="Amazon, Zara…"></div>
-<div class="field"><label>Prezzo totale (€) *</label><input id="price" required type="number" min="0" step=".01" placeholder="0,00"></div>
-<div class="field full"><label>Prodotto / descrizione *</label><input id="product" required placeholder="Cosa hai acquistato?"></div>
-<div class="field"><label>Data ordine</label><input id="orderDate" type="date"></div>
+<div class="field"><label>Totale ordine (€) *</label><input id="amount" type="number" min="0" step=".01" required placeholder="0,00"></div>
+<div class="field full"><label>Prodotto / contenuto *</label><input id="product" required placeholder="Descrizione articolo o pacco"></div>
+<div class="field"><label>Quantità</label><input id="qty" type="number" min="1" step="1" value="1"></div>
+<div class="field"><label>Data acquisto</label><input id="ordered" type="date"></div>
 <div class="field"><label>Consegna prevista</label><input id="expected" type="date"></div>
-<div class="field"><label>Stato</label><select id="status"><option>Ordinato</option><option>Spedito</option><option>In consegna</option><option>Consegnato</option><option>Reso / Annullato</option></select></div>
-<div class="field"><label>Corriere</label><input id="courier" placeholder="Amazon, Poste, GLS…"></div>
-<div class="field full"><label>Codice tracking / link</label><input id="tracking" placeholder="Codice o URL di tracciamento"></div>
-<div class="field full"><label>Note</label><textarea id="notes" rows="2" placeholder="Taglia, colore, rate, dettagli…"></textarea></div>
-</div><div class="formfoot"><button class="btn" type="submit">Salva ordine</button><button class="btn secondary" type="button" id="cancelForm">Annulla</button></div></form></dialog>
-<dialog id="backupDialog"><div class="modal"><div class="modalhead"><h2>Backup e ripristino</h2><button class="btn secondary small" id="closeBackup">Chiudi</button></div><p style="font-size:14px;line-height:1.5">I dati si salvano automaticamente nel browser di questo dispositivo. Per non perderli, esporta un backup e conservalo in File, iCloud Drive o email. Per recuperare i dati, importa il file JSON.</p><div class="actions"><button class="btn" id="exportBtn">⬇ Esporta backup</button><button class="btn secondary" id="importBtn">⬆ Importa backup</button></div><input type="file" id="importFile" accept=".json,application/json" class="hidden"><p class="sub">L'importazione sostituisce la lista corrente con quella contenuta nel backup.</p></div></dialog>
+<div class="field"><label>Stato</label><select id="status"><option>Ordinato</option><option>Spedito</option><option>In consegna</option><option>Consegnato</option><option>Reso</option><option>Annullato</option></select></div>
+<div class="field"><label>Corriere</label><input id="courier" placeholder="Poste, GLS, Amazon…"></div>
+<div class="field full"><label>Tracking o link di tracciamento</label><input id="tracking" placeholder="Codice o URL"></div>
+<div class="field full"><label>Note (taglia, rate, dettagli…)</label><textarea id="notes" rows="3"></textarea></div>
+</div><div class="form-actions"><button class="btn" type="submit">Salva ordine</button><button class="btn secondary" type="button" id="cancel">Annulla</button></div></form></dialog>
+<dialog id="backup"><div class="modal"><div class="modal-head"><h2>Backup e ripristino</h2><button class="btn secondary small" id="closeBackup">Chiudi</button></div>
+<p class="notice">Salvataggio automatico locale. Esporta periodicamente un backup JSON e custodiscilo in File o iCloud Drive. Importando un backup puoi scegliere se aggiungerlo o sostituire gli ordini attuali.</p>
+<div class="actions"><button class="btn" id="export">Esporta backup</button><button class="btn secondary" id="import">Importa backup</button></div><input class="hidden" type="file" id="file" accept=".json,application/json">
+<button class="btn secondary" id="csv" style="width:100%">Esporta anche in CSV</button><p class="notice">La sincronizzazione cloud tra dispositivi richiede un servizio esterno e non è attivata in questa versione.</p><div class="install-tip">Per installare su iPhone: apri il sito in Safari → Condividi → Aggiungi alla schermata Home.</div></div></dialog>
 <script>
-const KEY='my-orders-app-v1';
-let orders=[];
+const KEY='imieiordini-v2';let orders=[];
 const $=id=>document.getElementById(id);
-const euro=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(Number(n)||0);
-function load(){try{orders=JSON.parse(localStorage.getItem(KEY)||'[]');if(!Array.isArray(orders))orders=[]}catch(e){orders=[]}}
-function save(){localStorage.setItem(KEY,JSON.stringify(orders));render()}
-function safe(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+const money=n=>new Intl.NumberFormat('it-IT',{style:'currency',currency:'EUR'}).format(Number(n)||0);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(orders));$('saveState').textContent='✓ Salvato automaticamente su questo dispositivo';render()}catch(e){alert('Memoria del browser piena. Esporta un backup e libera spazio.');}}
+function load(){try{const old=localStorage.getItem(KEY)||localStorage.getItem('my-orders-app-v1');orders=JSON.parse(old||'[]');if(!Array.isArray(orders))orders=[]}catch{orders=[]}}
 function render(){
- $('countAll').textContent=orders.length;
- const open=orders.filter(o=>!['Consegnato','Reso / Annullato'].includes(o.status));
- $('countOpen').textContent=open.length;$('totalOpen').textContent=euro(open.reduce((a,o)=>a+Number(o.price||0),0));
- const years=[...new Set(orders.map(o=>(o.orderDate||'').slice(0,4)).filter(Boolean))].sort().reverse();
- const yf=$('yearFilter'),old=yf.value;yf.innerHTML='<option value="">Tutti gli anni</option>'+years.map(y=>`<option>${y}</option>`).join('');yf.value=years.includes(old)?old:'';
- let list=orders.filter(o=>{
- const q=$('search').value.toLowerCase(),text=(o.shop+' '+o.product+' '+o.tracking+' '+o.notes).toLowerCase();
- return (!q||text.includes(q))&&(!$('statusFilter').value||o.status===$('statusFilter').value)&&(!yf.value||(o.orderDate||'').startsWith(yf.value));
- });
- const sort=$('sort').value;list.sort((a,b)=>sort==='old'?(a.orderDate||'').localeCompare(b.orderDate||''):sort==='price'?Number(b.price)-Number(a.price):sort==='delivery'?(a.expected||'9999').localeCompare(b.expected||'9999'):(b.created||0)-(a.created||0));
- $('orders').innerHTML=list.length?list.map(o=>{
- let cls=o.status==='Consegnato'?'delivered':o.status==='In consegna'?'transit':o.status==='Reso / Annullato'?'problem':'';
- return `<article class="order"><div class="orderhead"><div><h3>${safe(o.product)}</h3><div class="sub">${safe(o.shop)}${o.orderDate?' · '+safe(o.orderDate):''}</div></div><div class="price">${euro(o.price)}</div></div><span class="badge ${cls}">${safe(o.status)}</span><div class="details">${o.expected?'Consegna prevista: '+safe(o.expected)+'<br>':''}${o.courier?'Corriere: '+safe(o.courier)+'<br>':''}${o.tracking?'Tracking: '+safe(o.tracking)+'<br>':''}${o.notes?'Note: '+safe(o.notes):''}</div><div class="orderbuttons"><button class="btn small" onclick="quickStatus('${o.id}')">${o.status==='Consegnato'?'↩ Riapri ordine':'✓ Segna consegnato'}</button><button class="btn secondary small" onclick="editOrder('${o.id}')">Modifica</button><button class="btn secondary small" onclick="deleteOrder('${o.id}')">Elimina</button></div></article>`;
- }).join(''):'<div class="panel empty">Nessun ordine trovato.<br>Premi “Nuovo ordine” per iniziare.</div>';
-}
-function openNew(){ $('orderForm').reset();$('orderId').value='';$('modalTitle').textContent='Nuovo ordine';$('orderDate').value=new Date().toISOString().slice(0,10);$('status').value='Ordinato';$('editDialog').showModal()}
-function editOrder(id){const o=orders.find(x=>x.id===id);if(!o)return;for(const k of ['shop','price','product','orderDate','expected','status','courier','tracking','notes'])$(k).value=o[k]??'';$('orderId').value=id;$('modalTitle').textContent='Modifica ordine';$('editDialog').showModal()}
-function quickStatus(id){const o=orders.find(x=>x.id===id);if(!o)return;o.status=o.status==='Consegnato'?'Spedito':'Consegnato';save()}
-function deleteOrder(id){if(confirm('Vuoi eliminare questo ordine?')){orders=orders.filter(o=>o.id!==id);save()}}
-$('orderForm').addEventListener('submit',e=>{e.preventDefault();const id=$('orderId').value;const obj={id:id||crypto.randomUUID(),created:id?(orders.find(o=>o.id===id)?.created||Date.now()):Date.now()};for(const k of ['shop','price','product','orderDate','expected','status','courier','tracking','notes'])obj[k]=$(k).value.trim();if(id)orders=orders.map(o=>o.id===id?obj:o);else orders.unshift(obj);$('editDialog').close();save()});
-$('addBtn').onclick=openNew;$('closeModal').onclick=()=>$('editDialog').close();$('cancelForm').onclick=()=>$('editDialog').close();
-['search','statusFilter','sort','yearFilter'].forEach(id=>$(id).addEventListener('input',render));
-function openBackup(){$('backupDialog').showModal()}$('backupBtn').onclick=openBackup;$('backupTop').onclick=openBackup;$('closeBackup').onclick=()=>$('backupDialog').close();
-$('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'I miei ordini',version:1,exportedAt:new Date().toISOString(),orders},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-miei-ordini-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href)};
-$('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());const arr=Array.isArray(data)?data:data.orders;if(!Array.isArray(arr))throw Error('Formato non valido');if(confirm('Il backup contiene '+arr.length+' ordini. Sostituire la lista attuale?')){orders=arr;save();$('backupDialog').close()}}catch(err){alert('Backup non valido o illeggibile.')}e.target.value=''};
+$('totalCount').textContent=orders.length;const open=orders.filter(o=>!['Consegnato','Reso','Annullato'].includes(o.status));$('openCount').textContent=open.length;$('openValue').textContent=money(open.reduce((s,o)=>s+Number(o.amount||o.price||0),0));
+const shops=[...new Set(orders.map(o=>o.shop).filter(Boolean))].sort();const fs=$('filterShop'),prev=fs.value;fs.innerHTML='<option value="">Tutti i negozi</option>'+shops.map(s=>`<option value="${esc(s)}">${esc(s)}</option>`).join('');fs.value=shops.includes(prev)?prev:'';
+let list=orders.filter(o=>{const q=$('search').value.toLowerCase();return (!q||(o.shop+' '+o.product+' '+o.tracking+' '+o.notes).toLowerCase().includes(q))&&(!$('filterStatus').value||o.status===$('filterStatus').value)&&(!$('filterShop').value||o.shop===$('filterShop').value)});
+const sort=$('sort').value;list.sort((a,b)=>sort==='old'?(a.ordered||'').localeCompare(b.ordered||''):sort==='exp'?(a.expected||'9999').localeCompare(b.expected||'9999'):sort==='cost'?Number(b.amount)-Number(a.amount):(b.created||0)-(a.created||0));
+$('list').innerHTML=list.length?list.map(o=>{let cls=o.status==='Consegnato'?'done':['Spedito','In consegna'].includes(o.status)?'transit':['Reso','Annullato'].includes(o.status)?'bad':'';return `<article class="order"><div class="order-head"><div><h3>${esc(o.product)}</h3><div class="sub">${esc(o.shop)}${o.ordered?' · '+esc(o.ordered):''} · Q.tà ${esc(o.qty||1)}</div></div><div class="price">${money(o.amount??o.price)}</div></div><span class="badge ${cls}">${esc(o.status)}</span><div class="details">${o.expected?'Consegna prevista: '+esc(o.expected)+'<br>':''}${o.courier?'Corriere: '+esc(o.courier)+'<br>':''}${o.tracking?'Tracking: '+esc(o.tracking)+'<br>':''}${o.notes?'Note: '+esc(o.notes):''}</div><div class="order-buttons"><button class="btn small" onclick="toggleDelivered('${o.id}')">${o.status==='Consegnato'?'↩ Riapri':'✓ Segna consegnato'}</button><button class="btn secondary small" onclick="editOrder('${o.id}')">Modifica</button><button class="btn secondary small" onclick="removeOrder('${o.id}')">Elimina</button></div></article>`}).join(''):'<div class="panel empty">Nessun ordine corrisponde. Premi “Nuovo ordine” per aggiungerne uno.</div>'}
+function newOrder(){ $('form').reset();$('id').value='';$('qty').value=1;$('ordered').value=new Date().toLocaleDateString('en-CA');$('formTitle').textContent='Nuovo ordine';$('edit').showModal()}
+function editOrder(id){let o=orders.find(x=>x.id===id);if(!o)return;for(let k of ['shop','amount','product','qty','ordered','expected','status','courier','tracking','notes'])$(k).value=o[k]??(k==='amount'?o.price:'');$('id').value=id;$('formTitle').textContent='Modifica ordine';$('edit').showModal()}
+function toggleDelivered(id){let o=orders.find(x=>x.id===id);if(o){o.status=o.status==='Consegnato'?'Spedito':'Consegnato';persist()}}
+function removeOrder(id){if(confirm('Eliminare questo ordine?')){orders=orders.filter(x=>x.id!==id);persist()}}
+$('form').addEventListener('submit',e=>{e.preventDefault();const id=$('id').value,old=orders.find(o=>o.id===id);const o={id:id||crypto.randomUUID(),created:old?.created||Date.now()};for(let k of ['shop','amount','product','qty','ordered','expected','status','courier','tracking','notes'])o[k]=$(k).value.trim();if(id)orders=orders.map(x=>x.id===id?o:x);else orders.unshift(o);$('edit').close();persist()});
+$('add').onclick=newOrder;$('closeEdit').onclick=$('cancel').onclick=()=>$('edit').close();
+['search','filterStatus','filterShop','sort'].forEach(id=>$(id).addEventListener('input',render));
+function showBackup(){$('backup').showModal()}$('backupOpen').onclick=$('backupQuick').onclick=showBackup;$('closeBackup').onclick=()=>$('backup').close();
+$('export').onclick=()=>{const data={app:'I miei ordini',version:2,exportedAt:new Date().toISOString(),orders};download(JSON.stringify(data,null,2),'backup-i-miei-ordini-'+new Date().toISOString().slice(0,10)+'.json','application/json')};
+function download(data,name,type){let blob=new Blob([data],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+$('csv').onclick=()=>{let cols=['shop','product','amount','qty','ordered','expected','status','courier','tracking','notes'];let csv=[cols.join(';'),...orders.map(o=>cols.map(k=>'"'+String(o[k]??'').replace(/"/g,'""')+'"').join(';'))].join('\r\n');download('\ufeff'+csv,'ordini.csv','text/csv;charset=utf-8')};
+$('import').onclick=()=>$('file').click();$('file').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let d=JSON.parse(await f.text()),arr=Array.isArray(d)?d:d.orders;if(!Array.isArray(arr))throw 0;let mode=confirm('OK = aggiungi gli ordini al registro attuale. Annulla = sostituisci tutto.');if(mode){let ids=new Set(orders.map(o=>o.id));orders=orders.concat(arr.map(o=>({...o,id:o.id||crypto.randomUUID()})).filter(o=>!ids.has(o.id)))}else orders=arr;persist();$('backup').close()}catch{alert('File di backup non valido.')}e.target.value=''};
 load();render();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body></html>
