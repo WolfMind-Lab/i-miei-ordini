@@ -1,8 +1,8 @@
-I MIEI ORDINI — VERSIONE 6 STABILE
+I MIEI ORDINI — VERSIONE 7 — ACCESSIBILITÀ IPHONE
 
 Questa versione mantiene la struttura e le funzioni della V5 e applica correzioni mirate all'interfaccia del modulo ordine su iPhone.
 
-MIGLIORAMENTI V6
+MIGLIORAMENTI V7
 - L'intestazione del modulo e i pulsanti Salva/Annulla restano separati dall'area che scorre.
 - Il modulo utilizza un unico contenitore di scorrimento interno.
 - Il focus sui campi non richiama più scrollIntoView sull'intera pagina: lo spostamento viene regolato solo dentro il pannello del modulo, evitando salti del blocco durante la compilazione.
@@ -21,3 +21,12 @@ INSTALLAZIONE
 
 TEST
 Il JavaScript è stato verificato con il parser Node. Non è stato possibile eseguire un test interattivo su un iPhone fisico in questa sessione.
+
+CORREZIONE ZOOM / TASTIERA
+- I campi input/select/textarea usano 16 px, soglia che evita lo zoom automatico al focus in Safari iOS.
+- Il contenitore di scorrimento supporta pan verticale e pinch-to-zoom; non viene più limitato al solo pan verticale.
+- La visibilità del campo attivo viene ricontrollata dopo il ridimensionamento della viewport della tastiera.
+- La data odierna è generata in formato ISO locale YYYY-MM-DD.
+- Cache service worker aggiornata per caricare i file della nuova versione.
+
+Nota: nessun software può essere dichiarato privo di qualsiasi bug in assoluto. Il codice JavaScript è stato controllato sintatticamente; il comportamento reale di tastiera e pinch-zoom va verificato su Safari/iPhone dopo la pubblicazione.

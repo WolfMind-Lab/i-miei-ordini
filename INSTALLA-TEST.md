@@ -29,3 +29,9 @@ Safari → Condividi → Aggiungi alla schermata Home.
 5. Esporta JSON, elimina un ordine di prova e importa il backup per verificare il ripristino.
 
 I dati sono conservati sul dispositivo/browser. Il backup JSON include gli articoli, le promozioni e i dettagli dei pacchi. Non è prevista sincronizzazione cloud automatica.
+
+## Verifica V7: iPhone Safari
+6. Apri il modulo e tocca un campo: non deve ingrandire automaticamente la pagina.
+7. Con la tastiera aperta, scorri il modulo e prova il pinch-to-zoom con due dita.
+8. Verifica che il campo attivo rimanga visibile e che Salva/Annulla restino raggiungibili.
+9. Dopo l'aggiornamento, ricarica la PWA: la cache è stata revisionata per la V7.
