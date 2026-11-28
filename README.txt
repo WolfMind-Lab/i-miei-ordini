@@ -30,3 +30,9 @@ CORREZIONE ZOOM / TASTIERA
 - Cache service worker aggiornata per caricare i file della nuova versione.
 
 Nota: nessun software può essere dichiarato privo di qualsiasi bug in assoluto. Il codice JavaScript è stato controllato sintatticamente; il comportamento reale di tastiera e pinch-zoom va verificato su Safari/iPhone dopo la pubblicazione.
+
+
+## V8 — Prezzi completi nella scheda ordine
+- Le schede nella schermata principale mostrano, per ciascun articolo, il prezzo unitario di riferimento barrato, il prezzo una tantum e il prezzo Iscriviti e risparmia, se registrati.
+- Il totale effettivamente pagato resta in evidenza; il subtotale e gli sconti registrati sono mostrati separatamente.
+- In Modifica ordine, inserire i due prezzi di acquisto nelle sezioni dei dettagli articolo. I dati già salvati restano compatibili; i nuovi campi sono facoltativi.

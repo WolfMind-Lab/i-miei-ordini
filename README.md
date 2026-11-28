@@ -25,3 +25,9 @@ Sostituisci i file nel repository con la nuova versione. Se la PWA mostra la ver
 - Il campo attivo viene mantenuto visibile dopo il ridimensionamento della viewport causato dalla tastiera, intervenendo solo sullo scroll interno.
 - Data odierna costruita in formato ISO `YYYY-MM-DD`, affidabile per i campi data.
 - Cache PWA aggiornata con una nuova revisione, così il service worker non serve la precedente shell.
+
+
+## V8 — Prezzi completi nella scheda ordine
+- Le schede nella schermata principale mostrano, per ciascun articolo, il prezzo unitario di riferimento barrato, il prezzo una tantum e il prezzo Iscriviti e risparmia, se registrati.
+- Il totale effettivamente pagato resta in evidenza; il subtotale e gli sconti registrati sono mostrati separatamente.
+- In Modifica ordine, inserire i due prezzi di acquisto nelle sezioni dei dettagli articolo. I dati già salvati restano compatibili; i nuovi campi sono facoltativi.

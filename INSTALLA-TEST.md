@@ -35,3 +35,9 @@ I dati sono conservati sul dispositivo/browser. Il backup JSON include gli artic
 7. Con la tastiera aperta, scorri il modulo e prova il pinch-to-zoom con due dita.
 8. Verifica che il campo attivo rimanga visibile e che Salva/Annulla restino raggiungibili.
 9. Dopo l'aggiornamento, ricarica la PWA: la cache è stata revisionata per la V7.
+
+
+## V8 — Prezzi completi nella scheda ordine
+- Le schede nella schermata principale mostrano, per ciascun articolo, il prezzo unitario di riferimento barrato, il prezzo una tantum e il prezzo Iscriviti e risparmia, se registrati.
+- Il totale effettivamente pagato resta in evidenza; il subtotale e gli sconti registrati sono mostrati separatamente.
+- In Modifica ordine, inserire i due prezzi di acquisto nelle sezioni dei dettagli articolo. I dati già salvati restano compatibili; i nuovi campi sono facoltativi.
